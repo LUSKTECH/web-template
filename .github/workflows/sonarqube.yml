@@ -15,27 +15,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check-secrets:
-    name: Check Secrets
+  check-config:
+    name: Check SonarQube config
     runs-on: ubuntu-26.04
     outputs:
-      has-sonar: ${{ steps.sonar-check.outputs.defined }}
+      configured: ${{ steps.config.outputs.configured }}
     steps:
-      - name: Check SONAR_TOKEN
-        id: sonar-check
-        shell: bash
+      - uses: actions/checkout@v6
+      - id: config
         run: |
-          if [ "${{ secrets.SONAR_TOKEN }}" != '' ]; then
-            echo "defined=true" >> $GITHUB_OUTPUT
+          if grep -q 'YOUR_PROJECT_KEY' sonar-project.properties; then
+            echo "::notice::SonarQube analysis skipped: set the project key in sonar-project.properties."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
           else
-            echo "defined=false" >> $GITHUB_OUTPUT
+            echo "configured=true" >> "$GITHUB_OUTPUT"
           fi
 
   sonarqube:
     name: SonarQube Scan
-    needs: [check-secrets]
-    if: needs.check-secrets.outputs.has-sonar == 'true'
+    needs: [check-config]
+    if: needs.check-config.outputs.configured == 'true' && github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -50,16 +53,8 @@ jobs:
 
       - run: npx vitest --run --coverage
 
+      - name: Authenticate to SonarQube Cloud
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v9
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-
-  sonarqube-skip-notice:
-    name: SonarQube Skip Notice
-    needs: [check-secrets]
-    if: needs.check-secrets.outputs.has-sonar != 'true'
-    runs-on: ubuntu-26.04
-    steps:
-      - run: echo "::notice::SonarQube analysis skipped — SONAR_TOKEN secret is not configured."
