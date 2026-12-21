@@ -62,12 +62,6 @@ const WORKFLOW_SECRET_PAIRS: Array<{
     secret: 'NETLIFY_AUTH_TOKEN',
     guardPattern: 'secrets.NETLIFY_AUTH_TOKEN',
   },
-  // sonarqube.yml
-  {
-    workflow: 'sonarqube.yml',
-    secret: 'SONAR_TOKEN',
-    guardPattern: 'secrets.SONAR_TOKEN',
-  },
   // qlty.yml
   {
     workflow: 'qlty.yml',

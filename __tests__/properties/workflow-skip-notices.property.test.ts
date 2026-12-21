@@ -26,8 +26,6 @@ const WORKFLOW_SECRET_PAIRS: Array<{ workflow: string; secret: string }> = [
   // deploy-production.yml
   { workflow: 'deploy-production.yml', secret: 'VERCEL_TOKEN' },
   { workflow: 'deploy-production.yml', secret: 'NETLIFY_AUTH_TOKEN' },
-  // sonarqube.yml
-  { workflow: 'sonarqube.yml', secret: 'SONAR_TOKEN' },
   // qlty.yml
   { workflow: 'qlty.yml', secret: 'QLTY_TOKEN' },
   // discord-notify.yml
