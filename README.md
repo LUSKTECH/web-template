@@ -78,7 +78,6 @@ Copy `.env.example` to `.env.local` and configure the values for your project. R
 | `TRIVY_ENABLED`         | No       | Set to `true` to enable Trivy scanning               | `security.yml`                                |
 | `SNYK_TOKEN`            | No       | Snyk API token for dependency scanning               | `security.yml`                                |
 | `SAFETY_API_KEY`        | No       | Safety CLI API key for Python dependency scanning    | `security.yml`                                |
-| `SONAR_TOKEN`           | No       | SonarQube token for code quality analysis            | `sonarqube.yml`                               |
 | `QLTY_TOKEN`            | No       | qlty.sh token for code quality metrics               | `qlty.yml`                                    |
 
 All optional secrets should be added as GitHub repository secrets for CI workflows to use them.
@@ -116,7 +115,7 @@ All workflows live in `.github/workflows/`. Optional integrations use a secret-g
 | `lighthouse.yml`        | PR                  | `LHCI_GITHUB_APP_TOKEN`                         | Lighthouse CI performance, accessibility, best practices, and SEO checks against configurable thresholds.                                                   |
 | `deploy-preview.yml`    | PR                  | `VERCEL_TOKEN` or `NETLIFY_AUTH_TOKEN`          | Deploys PR branches to a preview URL on the configured platform.                                                                                            |
 | `deploy-production.yml` | Push to main        | `VERCEL_TOKEN` or `NETLIFY_AUTH_TOKEN`          | Deploys the main branch to production.                                                                                                                      |
-| `sonarqube.yml`         | PR, push to main    | `SONAR_TOKEN`                                   | SonarQube code quality and security analysis.                                                                                                               |
+| `sonarqube.yml`         | PR, push to main    | None (OIDC)                                     | SonarQube code quality and security analysis.                                                                                                               |
 | `qlty.yml`              | PR                  | `QLTY_TOKEN`                                    | qlty.sh code quality analysis.                                                                                                                              |
 | `a11y.yml`              | PR                  | —                                               | axe-core accessibility testing. Fails on WCAG 2.1 Level AA violations.                                                                                      |
 | `stale.yml`             | Daily schedule      | —                                               | Calls reusable stale bot workflow from `LUSKTECH/.github`. Labels issues inactive for 30 days, closes after 7 more. Exempts `pinned` and `security` labels. |
