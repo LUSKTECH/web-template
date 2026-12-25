@@ -32,7 +32,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/coverage-istanbul": "5.1.2",
     "eslint": "10.17.0",
-    "eslint-config-next": "16.5.2",
+    "eslint-config-next": "16.5.3",
     "fast-check": "4.11.0",
     "husky": "9.1.7",
     "jsdom": "31.3.0",
